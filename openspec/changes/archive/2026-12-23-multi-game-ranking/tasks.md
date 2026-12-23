@@ -29,4 +29,4 @@
 
 ## 6. Un humain vérifie
 
-- [ ] 6.1 Lire dans la PR le tableau d'une soirée inventée (cinq parties de beer pong, trois de Catan, deux d'un jeu inventé) et dire si les points gagnés et perdus paraissent justes
+- [x] 6.1 Lire dans la PR le tableau d'une soirée inventée (cinq parties de beer pong, trois de Catan, deux d'un jeu inventé) et dire si les points gagnés et perdus paraissent justes
