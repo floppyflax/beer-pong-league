@@ -39,7 +39,7 @@ Aucune. Les règles de `game-catalog`, `game-results` et `group-rankings` serven
 
 - Un dossier `server/`, avec ses propres dépendances et son propre fichier de verrouillage. Celles du site ne changent pas.
 - Une tâche de plus dans la CI, sous Node 22.
-- Deux lignes dans `.gitignore`, pour les secrets et la base locale du serveur.
+- Trois lignes dans `.gitignore`, pour les secrets, la base locale et les types générés du serveur.
 - Aucun changement dans `apps/web/`, `apps/mobile/`, `supabase/` ni sur le site en ligne.
 - Rien n'est créé sur un compte Cloudflare.
 

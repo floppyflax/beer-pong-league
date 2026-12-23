@@ -58,6 +58,7 @@ Hono reçoit les demandes, zod vérifie leur forme, Better Auth gère l'identit�
 Better Auth, avec ses modules `anonymous` et `bearer`. Le téléphone garde un jeton et l'envoie à chaque demande. La session dure 365 jours et se prolonge à l'usage, au plus une fois par jour.
 
 - L'enregistrement de l'adresse IP est coupé (`disableIpTracking`) : rien ne s'en sert.
+- Seul le jeton compte, jamais un cookie. Un téléphone garde les cookies de lui-même, et Better Auth le traiterait alors comme un navigateur et refuserait certaines demandes.
 - Relier un compte plus tard passera par `onLinkAccount`, qui changera le `user_id` des joueurs concernés.
 
 ### 5. Une seule porte d'entrée par groupe
