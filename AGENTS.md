@@ -16,6 +16,7 @@ apps/
   mobile/    # React Native / Expo (en partie branché, cf. docs/tech-debt.md §F)
 packages/
   shared/    # Types, services, contextes et hooks partagés web/mobile
+server/      # Serveur de la nouvelle app (Cloudflare), hors workspaces, pas en ligne — cf. server/README.md
 supabase/
   functions/ # Edge functions (create-checkout-session, verify-payment-session)
   migrations/ # Migrations SQL numérotées

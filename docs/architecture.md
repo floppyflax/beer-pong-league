@@ -191,7 +191,7 @@ Cela permet de tracer l'évolution ELO **par contexte** indépendamment, et d'al
 
 ### Modèle commun à tous les jeux (nouvelle app)
 
-> Ce modèle sert à la **nouvelle app**. Le site actuel et sa base gardent le [modèle ELO canonique](#modèle-elo-canonique). Aucun écran ni aucune base ne l'utilise encore.
+> Ce modèle sert à la **nouvelle app**. Le site actuel et sa base gardent le [modèle ELO canonique](#modèle-elo-canonique). Le [serveur de la nouvelle app](#serveur-de-la-nouvelle-app) l'utilise ; aucun écran ne l'utilise encore.
 
 Le code est dans `packages/shared/src/games/`, en fonctions pures, sans React ni Supabase : il tourne dans l'app comme sur le serveur. On l'importe par `@elofight/shared/games/*`.
 
@@ -208,6 +208,25 @@ Le code est dans `packages/shared/src/games/`, en fonctions pures, sans React ni
 - **Toujours pas d'ELO global** : un classement par jeu et par groupe, plus un par jeu et par soirée. Les jeux de société partagent un classement, que l'on peut filtrer par titre.
 
 Le test `apps/web/tests/unit/games/ranking.test.ts` rejoue 2 000 matchs à deux équipes avec les deux calculs et échoue au premier écart.
+
+### Serveur de la nouvelle app
+
+> Il sert à la **nouvelle app** seulement, et il n'est **pas en ligne**. Le site garde Supabase : les deux bases n'échangent rien.
+
+Le code est dans `server/`, avec ses propres dépendances, en dehors des workspaces : le site n'a ainsi rien de plus à installer. C'est un Worker Cloudflare (Hono, Better Auth, zod) avec une base D1. Lancer, adresses et règles : [`server/README.md`](../server/README.md).
+
+| Table | Contenu |
+|---|---|
+| `groups` | Le groupe et le code de son lien privé |
+| `players` | Les joueurs d'un groupe. Sans `user_id`, la personne joue sans l'app. |
+| `sheets` | Les jeux créés par un groupe, au format d'une fiche |
+| `games` | Les parties : camps et détail en JSON, auteur, date de retrait |
+| `user`, `session`, `account`, `verification` | L'identité, gérée par Better Auth |
+
+- **Une partie cite des joueurs, jamais des comptes.** Rejoindre un groupe, changer de téléphone ou ajouter un compte ne touche qu'une ligne de `players`. Le site, lui, doit réécrire chaque match (`merge_anonymous_identity`).
+- **Pas de RLS sur D1** : une seule porte, `requireMember`, garde toutes les adresses d'un groupe, et un test les appelle toutes avec une personne extérieure.
+- **Le classement se calcule à chaque lecture**, à partir des parties. Le serveur refait lui-même le passage de la saisie aux places : ce que le téléphone aurait calculé est ignoré.
+- **Le téléphone choisit l'identifiant d'une partie.** Envoyée deux fois, elle compte une fois, et un envoi en retard n'efface pas une correction.
 
 ## Composants
 
