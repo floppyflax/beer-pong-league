@@ -38,7 +38,7 @@ Les exigences de la spec type `product-docs` de Viby, pour les points qui manque
 - Le dossier des Problèmes, avec son `README.md`.
 - Le dossier des Solutions, avec son `README.md`.
 - Le dossier des Retours, avec son `README.md`.
-- Les specs OpenSpec du repo, une par capacité.
+- Les specs OpenSpec du repo, écrites capacité par capacité, quand un change les touche.
 - Un dossier de changes à jour.
 
 Propre à ce repo, la reprise des anciens plans. Chaque ligne est d'abord comparée au code, puis rangée :
@@ -46,7 +46,8 @@ Propre à ce repo, la reprise des anciens plans. Chaque ligne est d'abord compar
 | Ancienne ligne | Où elle va |
 |---|---|
 | Déjà faite dans le code | nulle part ; elle est listée comme faite dans le bilan du rangement |
-| Une fonction prévue | une Solution `open`, sous un Problème marqué « sans Retour » |
+| Une fonction prévue, ouverte dans la roadmap | une Solution `open`, sous un Problème marqué « sans Retour » |
+| Une idée du « Backlog long terme » | une seule Recherche, qui les garde toutes jusqu'à ce que la vision soit posée |
 | Une dette du code | un fichier dans `docs/debt/` |
 | Un geste hors code (secret, réglage GitHub) | un fichier dans `docs/tasks/` |
 | Une question ouverte | un fichier dans `docs/research/` |
@@ -69,8 +70,10 @@ Aucune.
 | Question | Décision | Qui, quand |
 |---|---|---|
 | Lancer ce rangement ? | Oui | Florian, 2026-12-23 |
-| Reprendre les anciens plans dans ce même change ? | Proposé : oui | à confirmer |
-| Fixer la vision et les priorités ici ? | Proposé : non, elles se décident à part | à confirmer |
+| Reprendre les anciens plans dans ce même change ? | Oui | par défaut, le 2026-12-23 : recommandation de l'agent, prise par le coordinateur du projet ; Florian peut la changer en relisant la PR |
+| Fixer la vision et les priorités ici ? | Non, elles se décident à part | idem |
+| Placer la Solution `viby-product-docs` dans une release et une Activité ? | Pas maintenant : la question se pose avec les priorités | idem |
+| Écrire d'un coup la spec de tout ce que l'app fait déjà ? | Non, seulement quand un change touche la capacité | idem |
 
 ## Hors périmètre
 

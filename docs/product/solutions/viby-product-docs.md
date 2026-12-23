@@ -2,6 +2,8 @@
 problem: viby-prerequisites
 status: chosen
 auditTopic: product-docs
+changes:
+  - viby-product-docs
 ---
 
 # Le repo garde son produit dans Viby : Résultats, Problèmes, Solutions, Retours, specs et changes
