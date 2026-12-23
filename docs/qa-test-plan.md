@@ -749,4 +749,4 @@ Tests manuels prioritaires à automatiser :
 
 ---
 
-**Maintenance** : ce document évolue avec chaque feature. Maj via skill `doc-curator` ou PR dédiée. Version actuelle : 2026-04-26.
+**Maintenance** : ce document évolue avec chaque feature. Maj par PR. Version actuelle : 2026-04-26.

@@ -91,6 +91,14 @@ npm run test:all          # unit + integration + e2e
 
 `tests/MANUAL_TESTING_GUIDE.md` contient 25+ scénarios organisés en 6 groupes : utilisateur anonyme, authentification, merge d'identité, multi-device, réseau/performance, sécurité. Chaque scénario liste les étapes, le résultat attendu et les vérifications Supabase.
 
+## Conventions d'écriture
+
+- **Sélecteurs** : en Vitest, `getByRole` avant `getByText` avant `getByTestId`. En Playwright, `data-testid` d'abord, puis `getByRole` / `getByLabel`.
+- **Jamais de `page.waitForTimeout`** en Playwright : `expect(...).toBeVisible()` réessaie tout seul.
+- **Mock Supabase** : le fichier partagé `tests/__mocks__/supabase.ts`, pas de mock recopié dans chaque test.
+- **Interactions** : `fireEvent` pour un geste simple, `userEvent` pour un parcours.
+- Lancer un seul test E2E : `npx playwright test tests/e2e/<fichier>.spec.ts --headed`.
+
 ## Conseils
 
 - **Navigation privée** pour simuler un nouveau device.

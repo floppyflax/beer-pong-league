@@ -1,9 +1,6 @@
----
-name: context-facade
-description: Decouple a monolithic React Context progressively, before splitting the provider itself. Introduces "facade hooks" — focused entry points layered over an umbrella useContext. Use when a context grows past ~600 lines / ~15 props / 3+ domains, or when the user asks to refactor a large context.
----
+# Context facade — découper `LeagueContext`
 
-# Context facade — Beer Pong League
+> Ancien skill `context-facade`, gardé comme document : c'est le plan du chantier B de [`tech-debt.md`](./tech-debt.md).
 
 Pattern used in audit wave 2.2 step 1 to start decoupling
 `LeagueContext` (1157 lines, 27 props, 4 domains) without breaking 22
