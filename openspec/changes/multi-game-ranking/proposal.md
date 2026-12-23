@@ -48,7 +48,7 @@ Aucune : `openspec/specs/` est encore vide.
 | Un groupe peut-il jouer à plusieurs jeux ? | Oui, avec un classement par jeu | Florian, 2026-12-23 |
 | Où ira la base de la nouvelle app ? | Cloudflare. Ce change n'y touche pas, mais son code doit pouvoir y tourner | Florian, 2026-12-23 |
 | Quelles règles de points ? | Celles d'aujourd'hui, inchangées | Florian, 2026-05-22 |
-| À quoi sert l'app ? | À créer des classements et des championnats entre amis, sur n'importe quel jeu | Florian, 2026-12-23 |
+| À quoi sert l'app ? | À se classer entre amis sur n'importe quel jeu. Le classement ELO est au centre, les championnats sont un plus | Florian, 2026-12-23 |
 | Catan et Uno ont-ils chacun leur classement ? | Non : un seul classement « jeux de société », que l'on peut filtrer sur un titre | Florian, 2026-12-23 |
 | Quels jeux sont prêts au départ ? | Beer pong, padel, jeux de société | Florian, 2026-12-23, avec le plan |
 | Un padel arrêté à un set partout ? | Match nul | Florian, 2026-12-23, avec le plan |
@@ -61,7 +61,7 @@ Aucune : `openspec/specs/` est encore vide.
 - Les écrans mobiles, les couleurs et les images des thèmes. La fiche porte seulement le nom du thème.
 - La validation d'un score par l'adversaire. Le classement lit son résultat : seule une partie confirmée compte.
 - Les limites de l'offre gratuite et le paiement.
-- Le championnat : un début, une fin, un vainqueur, et peut-être plusieurs jeux. C'est un change à part, qui lira les mêmes parties.
+- Le championnat : un début, une fin, un vainqueur, et peut-être plusieurs jeux. C'est un change à part, prévu après la première version, qui lira les mêmes parties.
 - Les jeux coopératifs et les records en solo.
 - La reprise des anciens matchs dans la nouvelle app.
 

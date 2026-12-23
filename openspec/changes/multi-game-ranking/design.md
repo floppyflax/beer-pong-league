@@ -66,6 +66,8 @@ points(joueur) = arrondi( K du joueur × somme sur j de (obtenu - attendu) / (n 
 `rankGames(parties, { pace: 'group' | 'evening' })` trie par date puis par identifiant, et rejoue tout. L'appelant choisit les parties : tout le groupe, une soirée, ou une saison plus tard.
 
 - Corriger une partie revient à corriger une donnée, sans réparation à la main. Le site actuel a besoin de deux fonctions SQL de recalcul pour cela.
+- Rien n'est enregistré : le même appel avec une partie imaginée donne ses points à l'avance. Un écran pourra donc montrer ce qu'on gagne ou perd avant de jouer.
+- Les mises (64, 32 puis 16) tiennent dans une seule constante. Les changer plus tard ne touche pas au reste du calcul.
 - Le coût mesuré sur un prototype est de 28 ms pour 5 000 parties à quatre joueurs.
 
 ### 5. Une fiche est une donnée, pas du code
