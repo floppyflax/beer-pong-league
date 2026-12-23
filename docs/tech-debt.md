@@ -120,8 +120,8 @@ Severity, scope and the trigger skill that holds the pattern.
 - **Approach**: 1 PR per page. Replace `useLeague()` destructuring with
   the relevant focused hook(s). Update mocks in the matching `*.test.tsx`.
   Once a domain has zero direct umbrella callers, split the provider
-  (phase C of the migration plan in the skill).
-- **Skill**: [`context-facade`](../.claude/skills/context-facade/SKILL.md).
+  (phase C of the migration plan in `context-facade.md`).
+- **Pattern**: [`context-facade.md`](./context-facade.md).
 - **Effort**: ~3-5 PRs, 2-4 h each. Spread across feature work — touch
   `useLeague` only when you're already in the file.
 
@@ -292,7 +292,7 @@ exercised only through page-level integration tests. Items:
 - Not blocking, but expect to add tests progressively as services live
   in `packages/shared` (chantier C done in commit `dfec053`) — that's
   the natural moment to write tests against the stable boundary.
-- **Skill**: [`e2e-test`](../.claude/skills/e2e-test/SKILL.md).
+- **Conventions**: [`testing.md`](./testing.md).
 
 ---
 
@@ -308,5 +308,4 @@ exercised only through page-level integration tests. Items:
 - Don't let this file grow past ~300 lines — if it does, the project
   has too much known debt and we need to schedule a sprint.
 
-The companion skill for the maintenance discipline is
-[`doc-curator`](../.claude/skills/doc-curator/SKILL.md).
+The rules for where a doc lives are in [`AGENTS.md`](../AGENTS.md).

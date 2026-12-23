@@ -1,0 +1,28 @@
+schema: spec-driven
+
+# Contexte injecté dans tous les artefacts (proposal, specs, design, tasks).
+# Les fichiers .claude/commands/opsx/ et .claude/skills/openspec-*/ sont générés
+# par `openspec update` : ne pas les éditer.
+context: |
+  Language: français
+  All artifacts must be written in français.
+  Keep OpenSpec structural headings, SHALL/MUST keywords and WHEN/THEN tokens in English.
+
+  Projet : Beer Pong League, ligues et événements de beer-pong avec classement ELO.
+  Lire avant de planifier : AGENTS.md (les invariants), docs/architecture.md, docs/roadmap.md.
+  L'ELO est toujours local à un événement ou à une ligue, jamais global, et calculé côté serveur.
+
+  Identifiant d'un change : court, en kebab-case anglais. Il entre dans les noms de branche.
+  Capacités : réutiliser l'existant ; n'en créer une nouvelle que si aucune ne convient.
+
+rules:
+  proposal:
+    - "La première ligne est `# <titre clair>` : 50 caractères au plus, en français, sans l'identifiant du change."
+    - "Dire ce qui existe déjà avant ce qui manque, vérifié, avec le fichier ou le commit."
+    - "Une section « ## Décisions » (question / décision / qui, quand), une section « ## Hors périmètre » et une section « ## Risques »."
+  specs:
+    - "Un scénario par critère d'acceptation, testable par quelqu'un qui ne connaît pas le code."
+  tasks:
+    - "Chaque tâche dit comment on sait qu'elle est finie (test, commande, résultat visible)."
+    - "Test d'abord : écrire les tests des scénarios avant le code qui les fait passer."
+    - "Les deux derniers groupes sont `## N. L'agent vérifie` puis `## N+1. Un humain vérifie`."
