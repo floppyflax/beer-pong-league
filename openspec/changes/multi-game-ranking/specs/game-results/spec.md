@@ -66,12 +66,20 @@ Le système SHALL accepter, pour les jeux de société et les jeux créés par u
 - **WHEN** on saisit l'ordre Ana, Bob, Chloé, Dan
 - **THEN** leurs places sont 1, 2, 3 et 4
 
+#### Scenario: Rang manquant
+- **WHEN** un camp n'a pas de rang
+- **THEN** la partie est refusée avec la raison « rang manquant »
+
 ### Requirement: Saisie du vainqueur seul
 Le système SHALL accepter, pour les jeux de société et les jeux créés par un groupe, un seul camp vainqueur. Tous les autres camps SHALL être à égalité derrière lui.
 
 #### Scenario: On ne connaît que le vainqueur
 - **WHEN** Ana gagne une partie à quatre et que personne n'a noté la suite
 - **THEN** Ana est à la place 1 et les trois autres à la place 2
+
+#### Scenario: Vainqueur manquant
+- **WHEN** aucun vainqueur n'est choisi, au beer pong ou dans un jeu de société
+- **THEN** la partie est refusée avec la raison « vainqueur manquant »
 
 ### Requirement: Une partie impossible est refusée
 Le système SHALL refuser une partie qui ne respecte pas la fiche du jeu, ou dans laquelle un joueur apparaît deux fois. Le refus SHALL donner une raison que l'écran peut traduire en message clair.

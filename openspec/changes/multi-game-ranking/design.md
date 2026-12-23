@@ -63,7 +63,9 @@ points(joueur) = arrondi( K du joueur × somme sur j de (obtenu - attendu) / (n 
 
 ### 4. Le classement se recalcule depuis le début, à chaque fois
 
-`rankGames(parties, { pace: 'group' | 'evening' })` trie par date puis par identifiant, et rejoue tout. L'appelant choisit les parties : tout le groupe, une soirée, ou une saison plus tard.
+`rankGames(parties, { sheetId, title?, pace: 'group' | 'evening' })` garde les parties confirmées de ce jeu, les trie par date puis par identifiant, et rejoue tout. L'appelant choisit les parties à fournir : tout le groupe, une soirée, ou une saison plus tard. Le jeu est obligatoire, pour que deux jeux ne puissent pas se mélanger par oubli.
+
+Le calcul d'une seule partie est à part, dans `pointChanges(camps, niveaux, pace)`, pour se tester avec des niveaux choisis.
 
 - Corriger une partie revient à corriger une donnée, sans réparation à la main. Le site actuel a besoin de deux fonctions SQL de recalcul pour cela.
 - Rien n'est enregistré : le même appel avec une partie imaginée donne ses points à l'avance. Un écran pourra donc montrer ce qu'on gagne ou perd avant de jouer.
@@ -74,7 +76,7 @@ points(joueur) = arrondi( K du joueur × somme sur j de (obtenu - attendu) / (n 
 
 Une fiche ne contient que du texte, des nombres et des listes, jamais de fonction. Celles des jeux prêts sont écrites dans `sheets.ts`. Celles d'un groupe seront enregistrées en base par le change suivant, au même format.
 
-`createSheet(saisie, fichesDuGroupe)` complète les valeurs par défaut et refuse un nom déjà pris. Les noms sont comparés sans majuscules, accents, espaces ni tirets.
+`createSheet(saisie, fichesDuGroupe)` complète les valeurs par défaut et refuse un nom déjà pris. Les noms sont comparés sans majuscules, accents, espaces ni tirets. L'appelant fournit l'identifiant : s'il venait du nom, renommer un jeu puis en créer un autre sous l'ancien nom mélangerait les deux classements.
 
 - Autre option : une fiche unique « autre jeu » et un nom tapé à chaque partie. Plus rapide à écrire, mais une faute de frappe crée un second classement, et le jeu du groupe reste un cas à part.
 

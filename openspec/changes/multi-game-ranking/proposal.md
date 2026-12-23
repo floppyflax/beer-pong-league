@@ -52,8 +52,8 @@ Aucune : `openspec/specs/` est encore vide.
 | Catan et Uno ont-ils chacun leur classement ? | Non : un seul classement « jeux de société », que l'on peut filtrer sur un titre | Florian, 2026-12-23 |
 | Quels jeux sont prêts au départ ? | Beer pong, padel, jeux de société | Florian, 2026-12-23, avec le plan |
 | Un padel arrêté à un set partout ? | Match nul | Florian, 2026-12-23, avec le plan |
-| Que devient « autre jeu » ? | Le groupe crée ses jeux une fois, puis les choisit dans sa liste. Chacun a son classement | Proposé par l'agent, à confirmer |
-| Peut-on saisir un score chiffré ? | Oui, avec le plus haut ou le plus bas qui gagne | Proposé par l'agent, à confirmer |
+| Que devient « autre jeu » ? | Le groupe crée ses jeux une fois, puis les choisit dans sa liste. Chacun a son classement | Florian, 2026-12-23, avec le plan |
+| Peut-on saisir un score chiffré ? | Oui, avec le plus haut ou le plus bas qui gagne | Florian, 2026-12-23, avec le plan |
 
 ## Hors périmètre
 
