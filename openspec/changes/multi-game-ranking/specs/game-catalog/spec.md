@@ -28,8 +28,12 @@ Le système SHALL permettre à un groupe de créer un jeu à partir d'un nom et 
 - **WHEN** un groupe crée « Lancer de tongs », où le plus haut score gagne
 - **THEN** une partie de lancer de tongs peut être saisie et classée comme une partie de beer pong
 
+#### Scenario: Scores non notés
+- **WHEN** un groupe a créé un jeu au plus haut score et que personne n'a noté les scores d'une partie
+- **THEN** la partie peut être saisie par ordre d'arrivée ou avec le vainqueur seul
+
 #### Scenario: Nom manquant
-- **WHEN** un groupe crée un jeu sans nom, ou avec un nom fait d'espaces
+- **WHEN** un groupe crée un jeu sans nom, ou avec un nom fait d'espaces ou de tirets
 - **THEN** la création est refusée avec la raison « nom du jeu manquant »
 
 #### Scenario: Jeu déjà présent dans le groupe

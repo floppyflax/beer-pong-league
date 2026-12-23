@@ -159,6 +159,8 @@ Effet du `paused`/`finished` (choix produit) : bloque uniquement l'enregistremen
 
 ### Modèle ELO (canonique)
 
+> Ce modèle sert au **site actuel** : deux équipes, un vainqueur. La nouvelle app multi-jeux utilise le [modèle commun à tous les jeux](#modèle-commun-à-tous-les-jeux-nouvelle-app), qui donne les mêmes points à deux équipes.
+
 **Principe** : l'ELO est **toujours local** à un cluster d'adversaires. Un ELO n'est calibré que par les matchs effectivement joués entre des joueurs de ce cluster ; agréger des ELO entre clusters disjoints (ex. deux groupes d'amis qui ne se sont jamais croisés) ne produit pas un classement comparable. **Pas d'ELO global.**
 
 **Trois niveaux de granularité** :
@@ -186,6 +188,26 @@ Cela permet de tracer l'évolution ELO **par contexte** indépendamment, et d'al
 - Profil joueur : ELO **par contexte** (chart + tableau par ligue/event), jamais une moyenne agrégée.
 
 **Anti-cheat** : l'ELO des matchs ranked confirmés est **calculé serveur** depuis mig 025 via les RPC `SECURITY DEFINER` `apply_match_elo` / `_apply_elo_for_player` (K-factor contextuel depuis mig 033). Le client ([`apps/web/src/utils/elo.ts`](../apps/web/src/utils/elo.ts) → `@elofight/shared`) ne sert plus qu'à la **preview optimiste** ; il doit rester en sync avec la formule serveur (même K par contexte). `EloRecalcService` est un wrapper de la RPC `recalculate_league_elo`. Squelette de confirmation (`status` + `confirmed_by_*`) en place (mig 022/030).
+
+### Modèle commun à tous les jeux (nouvelle app)
+
+> Ce modèle sert à la **nouvelle app**. Le site actuel et sa base gardent le [modèle ELO canonique](#modèle-elo-canonique). Aucun écran ni aucune base ne l'utilise encore.
+
+Le code est dans `packages/shared/src/games/`, en fonctions pures, sans React ni Supabase : il tourne dans l'app comme sur le serveur. On l'importe par `@elofight/shared/games/*`.
+
+| Fichier | Rôle |
+|---|---|
+| `sheets.ts` | La **fiche** d'un jeu : nombre de camps et de joueurs, façons de saisir, vocabulaire, thème. Trois sont prêtes (beer pong, padel, jeux de société) ; un groupe crée les siennes avec `createSheet`. |
+| `result.ts` | `toResult` : d'une saisie (gobelets, sets, score, ordre, vainqueur seul) à des **camps classés par place**, ou une raison de refus. |
+| `ranking.ts` | `rankGames` : de la liste des parties au **classement** d'un jeu, pour un groupe ou une soirée. |
+
+- **Le classement ne lit que les places.** Aucune règle propre à un jeu n'entre dans le calcul : ajouter un jeu, c'est ajouter une fiche.
+- **À plus de deux camps**, chaque camp est comparé à chacun des autres, puis on fait la moyenne. Une partie à huit a donc la même mise qu'une partie à deux. L'égalité vaut une demi-victoire.
+- **Mêmes mises que le site** : départ à 1000, 32 points puis 16 à partir de la 21e partie dans un groupe, 64 dans une soirée. Elles tiennent dans la constante `STAKES`.
+- **Rien n'est enregistré** : le classement se rejoue depuis les parties confirmées. Corriger ou retirer une partie suffit.
+- **Toujours pas d'ELO global** : un classement par jeu et par groupe, plus un par jeu et par soirée. Les jeux de société partagent un classement, que l'on peut filtrer par titre.
+
+Le test `apps/web/tests/unit/games/ranking.test.ts` rejoue 2 000 matchs à deux équipes avec les deux calculs et échoue au premier écart.
 
 ## Composants
 
