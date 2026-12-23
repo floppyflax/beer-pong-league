@@ -12,18 +12,14 @@ Le système SHALL calculer un classement séparé pour chaque jeu d'un groupe. U
 - **THEN** le classement beer pong est calculé sur trois parties et celui du padel sur deux
 - **AND** un joueur qui n'a joué qu'au beer pong n'apparaît pas dans le classement padel
 
-#### Scenario: Deux autres jeux
-- **WHEN** un groupe a joué à « Baby-foot » et à « Mario Kart »
+#### Scenario: Deux jeux créés par le groupe
+- **WHEN** un groupe a créé « Baby-foot » et « Lancer de tongs » et joué aux deux
 - **THEN** chacun a son propre classement
-
-#### Scenario: Le même nom écrit autrement
-- **WHEN** des parties sont saisies sous « Baby-foot », « baby foot » et « BABYFOOT »
-- **THEN** elles comptent dans le même classement
 
 #### Scenario: Jeux de société, ensemble ou par titre
 - **WHEN** un groupe a joué trois parties de Catan et deux de Uno
 - **THEN** le classement jeux de société compte les cinq parties
-- **AND** le même classement filtré sur Catan n'en compte que trois
+- **AND** le même classement filtré sur « Catan » n'en compte que trois, même si une partie a été saisie sous « catan »
 
 ### Requirement: Points d'une partie
 Le système SHALL faire partir chaque joueur à 1000 points dans chaque classement. Il SHALL comparer chaque camp à chacun des autres camps, faire la moyenne de ces comparaisons, puis arrondir au point près. La force d'un camp SHALL être la moyenne des points de ses joueurs.
@@ -35,6 +31,10 @@ Le système SHALL faire partir chaque joueur à 1000 points dans chaque classeme
 #### Scenario: Quatre joueurs de même force dans un groupe
 - **WHEN** quatre joueurs à 1000 points, avec moins de 20 parties chacun, finissent 1, 2, 3 et 4
 - **THEN** ils font +16, +5, -5 et -16
+
+#### Scenario: Douze joueurs de même force dans un groupe
+- **WHEN** douze joueurs à 1000 points, avec moins de 20 parties chacun, finissent de 1 à 12
+- **THEN** le premier gagne 16 points et le dernier en perd 16, comme à deux
 
 #### Scenario: Victoire surprise
 - **WHEN** un joueur à 900 points en bat un à 1100, tous deux avec moins de 20 parties

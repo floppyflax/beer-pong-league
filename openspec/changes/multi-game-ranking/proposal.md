@@ -2,7 +2,7 @@
 
 ## Why
 
-L'app doit passer du beer pong seul à plusieurs jeux, avec un classement par jeu dans chaque groupe d'amis. Aujourd'hui, le calcul ne connaît que deux équipes avec un vainqueur : il ne sait pas classer quatre joueurs à Catan, ni accepter une égalité.
+L'app doit donner envie de se classer entre amis sur n'importe quel jeu, y compris un jeu inventé le soir même. Aujourd'hui, le calcul ne connaît que deux équipes avec un vainqueur : il ne sait pas classer quatre joueurs à Catan, ni accepter une égalité.
 
 Ce change écrit le calcul commun, sans écran ni base de données. C'est la pièce que tout le reste utilisera, et la seule qui se vérifie entièrement par des tests.
 
@@ -17,8 +17,9 @@ Ce qui manque : une partie à plus de deux camps, l'égalité, une description d
 
 ## What Changes
 
-- Une **fiche par jeu** : combien de camps, combien de joueurs par camp, ce qu'on saisit, le vocabulaire et le thème. Quatre fiches au départ : beer pong, padel, jeux de société, autre jeu.
-- Un **résultat commun** : une partie, ce sont des camps classés par place, avec ex æquo possibles. Chaque façon de saisir (gobelets, sets, ordre d'arrivée, vainqueur seul) donne ce même résultat.
+- Une **fiche par jeu** : combien de camps, combien de joueurs par camp, ce qu'on saisit, le vocabulaire et le thème. Trois sont prêtes au départ : beer pong, padel, jeux de société.
+- Des **jeux créés par le groupe** : un nom et une façon de gagner suffisent. Ils ont leur classement, comme les autres.
+- Un **résultat commun** : une partie, ce sont des camps classés par place, avec ex æquo possibles. Chaque façon de saisir (gobelets, sets, score, ordre d'arrivée, vainqueur seul) donne ce même résultat.
 - Un **classement recalculé depuis les parties**, par groupe et par jeu, ou pour une seule soirée. Corriger ou retirer une partie suffit à remettre les points justes.
 - Rien ne change dans le site actuel, sa base ou ses points.
 
@@ -26,7 +27,7 @@ Ce qui manque : une partie à plus de deux camps, l'égalité, une description d
 
 ### New Capabilities
 
-- `game-catalog` : la fiche de chaque jeu et ce qu'elle impose à une partie.
+- `game-catalog` : la fiche de chaque jeu, prête à l'emploi ou créée par un groupe.
 - `game-results` : passer d'une saisie à des camps classés par place, et refuser une partie impossible.
 - `group-rankings` : le classement d'un groupe ou d'une soirée, pour un jeu, calculé depuis les parties.
 
@@ -47,10 +48,12 @@ Aucune : `openspec/specs/` est encore vide.
 | Un groupe peut-il jouer à plusieurs jeux ? | Oui, avec un classement par jeu | Florian, 2026-12-23 |
 | Où ira la base de la nouvelle app ? | Cloudflare. Ce change n'y touche pas, mais son code doit pouvoir y tourner | Florian, 2026-12-23 |
 | Quelles règles de points ? | Celles d'aujourd'hui, inchangées | Florian, 2026-05-22 |
-| Quels sont les quatre premiers jeux ? | Beer pong, padel, jeux de société, autre jeu | Proposé par l'agent, à confirmer |
-| Catan et Uno ont-ils chacun leur classement ? | Non : un seul classement « jeux de société », que l'on peut filtrer sur un titre | Proposé par l'agent, à confirmer |
-| Et deux « autres jeux » ? | Oui, chacun le sien : le baby-foot ne compte pas pour Mario Kart | Proposé par l'agent, à confirmer |
-| Un padel arrêté à un set partout ? | Match nul | Proposé par l'agent, à confirmer |
+| À quoi sert l'app ? | À créer des classements et des championnats entre amis, sur n'importe quel jeu | Florian, 2026-12-23 |
+| Catan et Uno ont-ils chacun leur classement ? | Non : un seul classement « jeux de société », que l'on peut filtrer sur un titre | Florian, 2026-12-23 |
+| Quels jeux sont prêts au départ ? | Beer pong, padel, jeux de société | Florian, 2026-12-23, avec le plan |
+| Un padel arrêté à un set partout ? | Match nul | Florian, 2026-12-23, avec le plan |
+| Que devient « autre jeu » ? | Le groupe crée ses jeux une fois, puis les choisit dans sa liste. Chacun a son classement | Proposé par l'agent, à confirmer |
+| Peut-on saisir un score chiffré ? | Oui, avec le plus haut ou le plus bas qui gagne | Proposé par l'agent, à confirmer |
 
 ## Hors périmètre
 
@@ -58,7 +61,8 @@ Aucune : `openspec/specs/` est encore vide.
 - Les écrans mobiles, les couleurs et les images des thèmes. La fiche porte seulement le nom du thème.
 - La validation d'un score par l'adversaire. Le classement lit son résultat : seule une partie confirmée compte.
 - Les limites de l'offre gratuite et le paiement.
-- Les jeux coopératifs, les records en solo et les championnats à points.
+- Le championnat : un début, une fin, un vainqueur, et peut-être plusieurs jeux. C'est un change à part, qui lira les mêmes parties.
+- Les jeux coopératifs et les records en solo.
 - La reprise des anciens matchs dans la nouvelle app.
 
 ## Risques

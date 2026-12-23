@@ -1,19 +1,19 @@
 ## 1. Les fiches de jeu
 
 - [ ] 1.1 Écrire les tests de `game-catalog` dans `apps/web/tests/unit/games/sheets.test.ts` et vérifier qu'ils échouent
-- [ ] 1.2 Écrire `packages/shared/src/games/sheets.ts` et ajouter `./games/*` aux `exports` de `packages/shared/package.json` ; fini quand les tests 1.1 passent
+- [ ] 1.2 Écrire `packages/shared/src/games/sheets.ts` : les trois fiches prêtes et `createSheet` ; ajouter `./games/*` aux `exports` de `packages/shared/package.json` ; fini quand les tests 1.1 passent
 
 ## 2. De la saisie au résultat
 
 - [ ] 2.1 Écrire les tests de `game-results` dans `apps/web/tests/unit/games/result.test.ts`, un par scénario, et vérifier qu'ils échouent
-- [ ] 2.2 Écrire `packages/shared/src/games/result.ts` : les quatre façons de saisir et la liste des raisons de refus ; fini quand les tests 2.1 passent
+- [ ] 2.2 Écrire `packages/shared/src/games/result.ts` : les cinq façons de saisir et la liste des raisons de refus ; fini quand les tests 2.1 passent
 
 ## 3. Le classement
 
 - [ ] 3.1 Écrire les tests de `group-rankings` dans `apps/web/tests/unit/games/ranking.test.ts`, un par scénario, et vérifier qu'ils échouent
-- [ ] 3.2 Écrire `packages/shared/src/games/ranking.ts` : `rankingKey` et `rankGames` ; fini quand les tests 3.1 passent
+- [ ] 3.2 Écrire `packages/shared/src/games/ranking.ts` : `rankGames`, avec le filtre par titre ; fini quand les tests 3.1 passent
 - [ ] 3.3 Ajouter le test de non-régression : une suite de 2 000 matchs à deux équipes, tirée avec une graine fixe, rejouée avec `calculateEloChange` et avec `rankGames`, en ligue et en événement ; fini quand il n'y a aucun écart, match après match
-- [ ] 3.4 Ajouter le test « une fiche de plus » : une fiche fléchettes créée dans le test est saisie et classée sans toucher à `ranking.ts` ; fini quand il passe
+- [ ] 3.4 Ajouter le test « jeu inventé » : un jeu créé avec `createSheet` est saisi puis classé de bout en bout ; fini quand il passe
 
 ## 4. La doc
 
@@ -29,4 +29,4 @@
 
 ## 6. Un humain vérifie
 
-- [ ] 6.1 Lire dans la PR le tableau d'une soirée inventée (cinq parties de beer pong, trois de Catan) et dire si les points gagnés et perdus paraissent justes
+- [ ] 6.1 Lire dans la PR le tableau d'une soirée inventée (cinq parties de beer pong, trois de Catan, deux d'un jeu inventé) et dire si les points gagnés et perdus paraissent justes

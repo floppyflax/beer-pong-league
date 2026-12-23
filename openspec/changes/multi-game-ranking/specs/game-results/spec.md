@@ -43,15 +43,31 @@ Le système SHALL accepter, pour le padel, le score de chaque set. Le camp qui a
 - **WHEN** on saisit un set à 5-5, ou aucun set
 - **THEN** la partie est refusée avec la raison « score de set impossible »
 
+### Requirement: Saisie en score
+Le système SHALL accepter, pour les jeux de société et les jeux créés par un groupe, un score par camp. La fiche du jeu SHALL dire si le plus haut ou le plus bas score gagne. Le score SHALL pouvoir avoir des décimales. Deux scores égaux SHALL donner la même place.
+
+#### Scenario: Le plus haut score gagne
+- **WHEN** on saisit une partie de bowling avec 142, 118 et 118
+- **THEN** les places sont 1, 2 et 2
+- **AND** les trois scores sont conservés pour l'affichage
+
+#### Scenario: Le plus bas score gagne
+- **WHEN** on saisit une course avec 41,2 secondes pour Ana et 39,8 pour Bob
+- **THEN** Bob est à la place 1 et Ana à la place 2
+
+#### Scenario: Score manquant
+- **WHEN** un camp n'a pas de score
+- **THEN** la partie est refusée avec la raison « score manquant »
+
 ### Requirement: Saisie par ordre d'arrivée
-Le système SHALL accepter, pour les jeux de société et autre jeu, l'ordre d'arrivée des camps, avec des égalités possibles à toutes les places.
+Le système SHALL accepter, pour les jeux de société et les jeux créés par un groupe, l'ordre d'arrivée des camps, avec des égalités possibles à toutes les places.
 
 #### Scenario: Catan à quatre
 - **WHEN** on saisit l'ordre Ana, Bob, Chloé, Dan
 - **THEN** leurs places sont 1, 2, 3 et 4
 
 ### Requirement: Saisie du vainqueur seul
-Le système SHALL accepter, pour les jeux de société et autre jeu, un seul camp vainqueur. Tous les autres camps SHALL être à égalité derrière lui.
+Le système SHALL accepter, pour les jeux de société et les jeux créés par un groupe, un seul camp vainqueur. Tous les autres camps SHALL être à égalité derrière lui.
 
 #### Scenario: On ne connaît que le vainqueur
 - **WHEN** Ana gagne une partie à quatre et que personne n'a noté la suite
@@ -67,6 +83,10 @@ Le système SHALL refuser une partie qui ne respecte pas la fiche du jeu, ou dan
 #### Scenario: Padel à trois
 - **WHEN** on saisit un padel avec un camp de deux joueurs et un camp d'un joueur
 - **THEN** la partie est refusée avec la raison « nombre de joueurs impossible »
+
+#### Scenario: Façon de saisir interdite
+- **WHEN** on saisit un beer pong par ordre d'arrivée
+- **THEN** la partie est refusée avec la raison « saisie impossible pour ce jeu »
 
 #### Scenario: Un seul camp
 - **WHEN** on saisit une partie avec un seul camp
