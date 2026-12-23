@@ -47,3 +47,7 @@ test-results/
 .claude/scheduled_tasks.lock
 .claude/worktrees/
 
+# Server (Cloudflare): local database, local secrets, generated types
+.wrangler/
+.dev.vars
+server/worker-configuration.d.ts
