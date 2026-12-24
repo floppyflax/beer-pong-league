@@ -1,5 +1,6 @@
 import { type PlayedGame, rankGames } from '@elofight/shared/games/ranking';
 import { type GameDetail, type Side, toResult } from '@elofight/shared/games/result';
+import { rankSeasons, seasonDates, seasonNumber } from '@elofight/shared/games/seasons';
 import { findSheet } from '@elofight/shared/games/sheets';
 import { type Context, Hono } from 'hono';
 import { gameBody, gameId, readBody } from './body';
@@ -97,6 +98,32 @@ const readEntry = async (c: Context<InGroup>) => {
   };
 };
 
+/** The levels and the seasons of a game, worked out again from everything the group played. */
+const readRanking = async (c: Context<InGroup>, sheetId: string) => {
+  const { groupId } = c.var.member;
+  if (!findSheet(sheetId, await readSheets(c.env.DB, groupId))) {
+    throw new Refusal('unknown-sheet');
+  }
+
+  const { results } = await c.env.DB.prepare(
+    `SELECT ${COLUMNS} FROM games WHERE group_id = ? AND sheet_id = ? AND removed_at IS NULL`,
+  )
+    .bind(groupId, sheetId)
+    .all<GameRow>();
+  const played = results.map((row): PlayedGame => {
+    const { title, detail, ...game } = toGameView(row);
+    return { ...game, title: title ?? undefined, detail: detail ?? undefined };
+  });
+  const createdAt = await c.env.DB.prepare('SELECT created_at FROM groups WHERE id = ?')
+    .bind(groupId)
+    .first<string>('created_at');
+  if (createdAt === null) throw new Refusal('unknown-group');
+
+  const title = c.req.query('title') || undefined;
+  const players = rankGames(played, { sheetId, title, pace: 'group' });
+  return { players, seasons: rankSeasons(players, played, createdAt), createdAt };
+};
+
 /** /groups/:groupId/games and /rankings, behind `requireMember`. */
 export const games = new Hono<InGroup>()
   .get('/games', async (c) => {
@@ -173,21 +200,16 @@ export const games = new Hono<InGroup>()
     return c.json(await readGame(c.env.DB, groupId, id));
   })
   .get('/rankings/:sheetId', async (c) => {
-    const { groupId } = c.var.member;
-    const sheetId = c.req.param('sheetId');
-    if (!findSheet(sheetId, await readSheets(c.env.DB, groupId))) {
-      throw new Refusal('unknown-sheet');
-    }
-
-    const { results } = await c.env.DB.prepare(
-      `SELECT ${COLUMNS} FROM games WHERE group_id = ? AND sheet_id = ? AND removed_at IS NULL`,
-    )
-      .bind(groupId, sheetId)
-      .all<GameRow>();
-    const played = results.map((row): PlayedGame => {
-      const { title, detail, ...game } = toGameView(row);
-      return { ...game, title: title ?? undefined, detail: detail ?? undefined };
-    });
-    const title = c.req.query('title') || undefined;
-    return c.json({ players: rankGames(played, { sheetId, title, pace: 'group' }) });
+    const { players, seasons, createdAt } = await readRanking(c, c.req.param('sheetId'));
+    const current = seasonNumber(createdAt, new Date().toISOString());
+    const season = seasons.find(({ number }) => number === current) ?? {
+      ...seasonDates(createdAt, current),
+      players: [],
+    };
+    return c.json({ players, season });
+  })
+  .get('/rankings/:sheetId/seasons', async (c) => {
+    const { seasons, createdAt } = await readRanking(c, c.req.param('sheetId'));
+    const current = seasonNumber(createdAt, new Date().toISOString());
+    return c.json({ seasons: seasons.filter(({ number }) => number < current).reverse() });
   });
