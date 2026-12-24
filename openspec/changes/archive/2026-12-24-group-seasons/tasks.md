@@ -26,4 +26,4 @@
 
 ## 5. Un humain vérifie
 
-- [ ] 5.1 Lire dans la PR les deux saisons de padel jouées en 4.4 et dire si le champion annoncé paraît juste
+- [x] 5.1 Lire dans la PR les deux saisons de padel jouées en 4.4 et dire si le champion annoncé paraît juste
