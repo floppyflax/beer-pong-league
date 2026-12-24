@@ -44,7 +44,7 @@ Aucune.
 | Question | Décision | Qui, quand |
 | --- | --- | --- |
 | Le site actuel passe-t-il aussi sur Cloudflare ? | Oui | Florian, 2026-12-24 |
-| Réécrit-on l'ancienne base sur Cloudflare ? | Non : on la copie, et la nouvelle app la remplacera | Proposé par l'agent, à valider |
+| Réécrit-on l'ancienne base sur Cloudflare ? | Non : on la copie, et la nouvelle app la remplacera | Florian, 2026-12-24 |
 | Sur quel compte Cloudflare ? | À choisir | Florian |
 | Quand couper Vercel ? | Deux semaines après la bascule du domaine, sans incident | Proposé par l'agent, à valider |
 
