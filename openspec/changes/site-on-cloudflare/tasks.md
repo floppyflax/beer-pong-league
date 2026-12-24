@@ -6,10 +6,10 @@
 
 ## 2. Préparer le site
 
-- [ ] 2.1 Écrire `apps/web/scripts/check-hosting.mjs`, un contrôle par scénario testable sans compte ; fini quand il échoue avec le réglage par défaut de Cloudflare
-- [ ] 2.2 Écrire `apps/web/wrangler.jsonc` ; fini quand le script passe sur le site servi en local
+- [x] 2.1 Écrire `apps/web/scripts/check-hosting.mjs`, un contrôle par scénario testable sans compte ; fini quand il échoue avec le réglage par défaut de Cloudflare
+- [x] 2.2 Écrire `apps/web/wrangler.jsonc` ; fini quand le script passe sur le site servi en local
 - [ ] 2.3 Lancer ce contrôle dans la CI ; fini quand il est vert sur la PR et que le `package-lock.json` de la racine n'a pas changé
-- [ ] 2.4 Mettre à jour `docs/deployment.md`, `docs/supabase.md`, `docs/auth-identity.md` et `README.md` ; fini quand la bascule et le retour en arrière s'y lisent pas à pas
+- [x] 2.4 Mettre à jour `docs/deployment.md`, `docs/supabase.md`, `docs/auth-identity.md` et `README.md` ; fini quand la bascule et le retour en arrière s'y lisent pas à pas
 
 ## 3. Mettre en ligne sur une adresse provisoire
 
@@ -25,9 +25,9 @@
 
 ## 5. L'agent vérifie
 
-- [ ] 5.1 Lancer `npm run lint`, `npm run test -- --run` et `npm run build` ; fini quand tout passe
+- [x] 5.1 Lancer `npm run lint`, `npm run test -- --run` et `npm run build` ; fini quand tout passe
 - [ ] 5.2 Rejouer dans un navigateur l'accueil, un lien d'invitation, le rechargement et le mode hors ligne ; fini quand les quatre passent sur l'adresse provisoire
-- [ ] 5.3 Chercher un secret dans `apps/web/dist` ; fini quand la recherche ne trouve aucune clé
+- [x] 5.3 Chercher un secret dans `apps/web/dist` ; fini quand la recherche ne trouve aucune clé
 
 ## 6. Un humain vérifie
 

@@ -126,7 +126,7 @@ https://*.vercel.app/auth/callback
 https://beer-pong-elo.com/auth/callback
 ```
 
-Le code utilise `${window.location.origin}/auth/callback`, l'URL doit donc figurer dans cette liste sinon la redirection est bloquée.
+Le code utilise `${window.location.origin}/auth/callback`, l'URL doit donc figurer dans cette liste sinon la redirection est bloquée. L'adresse provisoire de Cloudflare s'y ajoute le temps de la bascule (voir [deployment.md](./deployment.md#passage-à-cloudflare)).
 
 ## Templates d'email brandés
 

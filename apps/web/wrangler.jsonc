@@ -1,0 +1,13 @@
+{
+  // Serves the built site from Cloudflare: files only, no server code.
+  // The server of the new app is a separate Worker, in server/.
+  "name": "beer-pong-elo",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // Any page address opens the app, which reads the address itself.
+    "not_found_handling": "single-page-application",
+    // Without this, /index.html and /offline.html redirect, and the service worker keeps both.
+    "html_handling": "none"
+  }
+}

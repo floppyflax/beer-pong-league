@@ -128,6 +128,8 @@ https://*.vercel.app/auth/callback
 https://beer-pong-elo.com/auth/callback
 ```
 
+Pendant le passage à Cloudflare, ajouter aussi l'adresse provisoire, puis la retirer après la bascule du domaine (voir [deployment.md](./deployment.md#passage-à-cloudflare)).
+
 Détails du flow d'auth : [auth-identity.md](./auth-identity.md).
 
 ## Row Level Security (RLS)

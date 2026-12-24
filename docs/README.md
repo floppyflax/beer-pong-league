@@ -14,7 +14,7 @@ Documentation technique et produit de l'application Beer Pong League. Ce dossier
 - [Supabase](./supabase.md) — projet Supabase, nouvelles clés `sb_publishable_*`, variables d'environnement, déploiement edge functions.
 - [Testing](./testing.md) — stratégie, Vitest, Playwright, commandes et guide manuel.
 - [Context facade](./context-facade.md) — plan pour découper `LeagueContext` (chantier B de la tech debt).
-- [Déploiement](./deployment.md) — Vercel (prod + preview), variables d'env, domaine `beer-pong-elo.com`.
+- [Déploiement](./deployment.md) — Vercel (prod + preview), passage à Cloudflare, variables d'env, domaine `beer-pong-elo.com`.
 - [Roadmap](./roadmap.md) — vision, personas, fonctionnalités livrées, en cours et backlog.
 - [Tech debt](./tech-debt.md) — chantiers en attente après l'audit de mai 2026 + tâches admin (CI secrets, branch protection, Supabase env vars).
 - [Archive BMAD legacy](./archive/bmad-legacy/) — snapshots produit de l'ère BMAD (jan–fév 2026), non maintenus.
