@@ -2,7 +2,7 @@
 
 - [x] 1.1 Créer `server/` : `package.json`, `package-lock.json`, `tsconfig.json`, `wrangler.jsonc`, `vitest.config.ts`, et une route `/health` ; fini quand son test passe et que `git diff` ne montre aucun changement dans le `package-lock.json` de la racine
 - [x] 1.2 Ajouter `.wrangler/` et `.dev.vars` au `.gitignore` ; fini quand `git status` ne les montre plus après un lancement local
-- [ ] 1.3 Ajouter la tâche « Server » à la CI, sous Node 22 : types puis tests ; fini quand elle est verte sur la PR
+- [x] 1.3 Ajouter la tâche « Server » à la CI, sous Node 22 : types puis tests ; fini quand elle est verte sur la PR
 - [x] 1.4 Écrire les migrations `server/migrations/` : les tables de Better Auth, puis `groups`, `players`, `sheets` et `games` ; fini quand elles s'appliquent sur une base vide et que le test de comparaison avec Better Auth passe
 
 ## 2. L'identité
@@ -40,4 +40,4 @@
 
 ## 7. Un humain vérifie
 
-- [ ] 7.1 Lire dans la PR le récit d'une séance de padel (créer le groupe, ajouter trois amis, saisir six sets, corriger un score, un ami installe l'app) et dire si l'enchaînement correspond à une vraie séance
+- [x] 7.1 Lire dans la PR le récit d'une séance de padel (créer le groupe, ajouter trois amis, saisir six sets, corriger un score, un ami installe l'app) et dire si l'enchaînement correspond à une vraie séance
