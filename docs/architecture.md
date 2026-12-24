@@ -121,6 +121,8 @@ Effet de la pause (choix produit) : bloque l'enregistrement de matchs uniquement
 
 ### Cycle de vie d'une league + saisons (mig 028 + mig 029)
 
+> Ces saisons sont celles du **site actuel** : elles remettent tout le monde à 1000. La nouvelle app [compte autrement](#saisons-dun-groupe-nouvelle-app), et l'ELO y reste.
+
 Une league a quatre états dérivés depuis `paused_at` + `ended_at` + `planned_start_at` (helper `apps/web/src/utils/leagueLifecycle.ts`) :
 
 | État          | Condition                                                            | Match logging |
@@ -200,6 +202,7 @@ Le code est dans `packages/shared/src/games/`, en fonctions pures, sans React ni
 | `sheets.ts` | La **fiche** d'un jeu : nombre de camps et de joueurs, façons de saisir, vocabulaire, thème. Trois sont prêtes (beer pong, padel, jeux de société) ; un groupe crée les siennes avec `createSheet`. |
 | `result.ts` | `toResult` : d'une saisie (gobelets, sets, score, ordre, vainqueur seul) à des **camps classés par place**, ou une raison de refus. |
 | `ranking.ts` | `rankGames` : de la liste des parties au **classement** d'un jeu, pour un groupe ou une soirée. |
+| `seasons.ts` | `rankSeasons` : de ce classement aux **saisons** d'un jeu et à leur champion. `seasonNumber` et `seasonDates` donnent le calendrier d'un groupe. |
 
 - **Le classement ne lit que les places.** Aucune règle propre à un jeu n'entre dans le calcul : ajouter un jeu, c'est ajouter une fiche.
 - **À plus de deux camps**, chaque camp est comparé à chacun des autres, puis on fait la moyenne. Une partie à huit a donc la même mise qu'une partie à deux. L'égalité vaut une demi-victoire.
@@ -208,6 +211,22 @@ Le code est dans `packages/shared/src/games/`, en fonctions pures, sans React ni
 - **Toujours pas d'ELO global** : un classement par jeu et par groupe, plus un par jeu et par soirée. Les jeux de société partagent un classement, que l'on peut filtrer par titre.
 
 Le test `apps/web/tests/unit/games/ranking.test.ts` rejoue 2 000 matchs à deux équipes avec les deux calculs et échoue au premier écart.
+
+#### Saisons d'un groupe (nouvelle app)
+
+Chaque joueur a deux chiffres : son **niveau**, l'ELO, qui ne repart jamais, et ses **points de la saison**, qui repartent à zéro pour tous.
+
+| | Site actuel | Nouvelle app |
+|---|---|---|
+| À la nouvelle saison | Tout le monde revient à 1000 | L'ELO reste, les points de la saison repartent à zéro |
+| Le vainqueur | Le plus haut ELO | Celui qui a pris le plus de points |
+| Qui l'ouvre | L'admin | Personne : trois mois entiers, puis la suivante |
+| Les saisons finies | Copiées dans `league_season_archives` | Recalculées depuis les parties |
+
+- **Le calendrier part de la date de création du groupe**, jamais d'une partie : corriger une partie ne doit pas décaler les saisons. Il vaut pour tous les jeux du groupe. La première saison finit avec le troisième mois qui suit la création.
+- **La saison change le 1er du mois à 4 h UTC.** Une séance qui passe minuit reste entière, partout en Europe.
+- **Un nouveau venu a des points, mais pas de place**, la saison où il découvre un jeu. Sinon, un bon joueur qui arrive à 1000 dans une bande déjà classée part favori. La première saison du jeu fait exception : tout le monde y débute.
+- **Changer `STAKES` changerait les anciens champions**, puisque rien n'est enregistré. Avant de toucher à la règle des points, garder une copie des saisons finies.
 
 ### Serveur de la nouvelle app
 
@@ -225,7 +244,7 @@ Le code est dans `server/`, avec ses propres dépendances, en dehors des workspa
 
 - **Une partie cite des joueurs, jamais des comptes.** Rejoindre un groupe, changer de téléphone ou ajouter un compte ne touche qu'une ligne de `players`. Le site, lui, doit réécrire chaque match (`merge_anonymous_identity`).
 - **Pas de RLS sur D1** : une seule porte, `requireMember`, garde toutes les adresses d'un groupe, et un test les appelle toutes avec une personne extérieure.
-- **Le classement se calcule à chaque lecture**, à partir des parties. Le serveur refait lui-même le passage de la saisie aux places : ce que le téléphone aurait calculé est ignoré.
+- **Le classement et les [saisons](#saisons-dun-groupe-nouvelle-app) se calculent à chaque lecture**, à partir des parties. Le serveur refait lui-même le passage de la saisie aux places : ce que le téléphone aurait calculé est ignoré.
 - **Le téléphone choisit l'identifiant d'une partie.** Envoyée deux fois, elle compte une fois, et un envoi en retard n'efface pas une correction.
 
 ## Composants

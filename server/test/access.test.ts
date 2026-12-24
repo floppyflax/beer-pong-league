@@ -59,7 +59,7 @@ describe('a group seen by someone who is not in it', () => {
     expect(writes.map(({ method, path }) => `${method} ${path}`).sort()).toEqual(
       Object.keys(bodies).sort(),
     );
-    expect(routes.length - writes.length).toBe(3);
+    expect(routes.length - writes.length).toBe(4);
   });
 
   it.each(routes)('$method $path: same answer as for a group that does not exist', async (route) => {

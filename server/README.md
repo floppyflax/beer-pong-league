@@ -34,11 +34,11 @@ Les tests envoient de vraies demandes au serveur, sur une vraie base locale. Cha
 | `src/member.ts` | La porte d'entrée d'un groupe : qui est cette personne ici |
 | `src/groups.ts` | Groupes, joueurs, lien d'invitation |
 | `src/sheets.ts` | Jeux créés par un groupe |
-| `src/games.ts` | Parties, historique, classement |
+| `src/games.ts` | Parties, historique, classement, saisons |
 | `src/body.ts` | La forme des demandes acceptées |
 | `src/refusal.ts` | La liste des raisons de refus |
 
-Le calcul du classement n'est pas ici : il vient de `packages/shared/src/games/`, comme dans l'app.
+Le calcul du classement et des saisons n'est pas ici : il vient de `packages/shared/src/games/`, comme dans l'app. Ses règles sont dans [`docs/architecture.md`](../docs/architecture.md#saisons-dun-groupe-nouvelle-app).
 
 ## Les adresses
 
@@ -56,7 +56,8 @@ L'app ouvre une identité avec `POST /api/auth/sign-in/anonymous`. La réponse l
 | `GET …/games` | L'historique, 50 parties à la fois (`?sheetId=`, `?before=`) |
 | `PUT …/games/:gameId` | Saisir une partie, avec un identifiant choisi par le téléphone |
 | `PATCH …/games/:gameId` · `DELETE …/games/:gameId` · `POST …/games/:gameId/restore` | Corriger · retirer · rétablir (auteur ou admin) |
-| `GET …/rankings/:sheetId` | Le classement d'un jeu (`?title=` pour un jeu de société) |
+| `GET …/rankings/:sheetId` | Le classement d'un jeu et sa saison en cours (`?title=` pour un jeu de société) |
+| `GET …/rankings/:sheetId/seasons` | Les saisons finies d'un jeu, la plus récente d'abord (`?title=` aussi). Le champion est à la place 1, un nouveau venu a la place `null` |
 
 Un refus répond `{ "reason": "name-taken" }`. L'app traduit la raison ; elle ne l'affiche jamais telle quelle.
 
