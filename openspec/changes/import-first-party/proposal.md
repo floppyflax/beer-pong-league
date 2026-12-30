@@ -45,6 +45,8 @@ Aucune.
 | Reprend-on les emails ? | Non : chacun reprend sa place par le lien | Proposé par l'agent, à valider |
 | Reprend-on les photos ? | Non : la nouvelle app n'en a pas encore. Elles restent dans la copie | Proposé par l'agent, à valider |
 
+Un contrôle dans la base, le 2026-12-30, a trouvé un match refusé dans la ligue, et un match où joue une personne qui n'y est plus inscrite. La ligue donnera donc 8 joueurs et 26 parties, la soirée 44 joueurs et 51 parties.
+
 ## Hors périmètre
 
 - Mettre en ligne le serveur de la nouvelle app. La reprise attend cette étape.

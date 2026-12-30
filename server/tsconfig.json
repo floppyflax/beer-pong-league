@@ -11,9 +11,10 @@
     "isolatedModules": true,
     "skipLibCheck": true,
     "noEmit": true,
+    "allowImportingTsExtensions": true,
     "paths": {
       "@elofight/shared/games/*": ["../packages/shared/src/games/*"]
     }
   },
-  "include": ["worker-configuration.d.ts", "src", "test"]
+  "include": ["worker-configuration.d.ts", "src", "test", "legacy"]
 }

@@ -12,6 +12,11 @@ Le script SHALL transformer un événement ou une ligue de l'ancienne base en un
 - **WHEN** on reprend une ligue dont certains matchs ont été joués pendant un événement
 - **THEN** le groupe a tous les matchs rattachés à cette ligue, et aucun autre
 
+#### Scenario: Joueur qui n'est plus inscrit
+- **WHEN** un match repris cite un joueur connu de la copie, mais pas inscrit à cet événement ou à cette ligue
+- **THEN** ce joueur est ajouté au groupe
+- **AND** le résumé le signale
+
 #### Scenario: Une personne dans les deux groupes
 - **WHEN** une personne est inscrite à la soirée et à la ligue reprises
 - **THEN** elle est un joueur distinct dans chaque groupe
@@ -49,7 +54,7 @@ La reprise SHALL donner le même groupe quand elle est lancée plusieurs fois.
 - **THEN** le nombre de joueurs et de parties ne change pas à la seconde fois
 
 ### Requirement: Refuser une copie incomplète
-Le script SHALL s'arrêter sans rien écrire quand le nombre de lignes d'une table ne correspond pas à celui annoncé, ou quand un match a des équipes impossibles au beer pong, un joueur en double ou un joueur absent.
+Le script SHALL s'arrêter sans rien écrire quand le nombre de lignes d'une table ne correspond pas à celui annoncé, ou quand un match a des équipes impossibles au beer pong, un joueur en double ou un joueur inconnu de la copie.
 
 #### Scenario: Fichier coupé
 - **WHEN** la copie annonce 83 matchs et en contient 80

@@ -27,6 +27,7 @@ Le script lit la copie et l'identifiant d'un événement ou d'une ligue, puis é
 | --- | --- |
 | Événement, ou ligue | Groupe, créé à la date de sa première partie, avec un nouveau lien privé |
 | Joueur inscrit | Joueur sans l'app, sous le nom porté dans cet événement ou cette ligue (`pseudo_override`, sinon `pseudo`) |
+| Joueur cité par un match sans être inscrit | Joueur ajouté au groupe, signalé dans le résumé |
 | Créateur de l'événement ou de la ligue | Admin du groupe, dont la place reste à prendre par le lien |
 | Match confirmé | Partie de beer pong : le score le plus haut donne la place 1 |
 | Match refusé, en attente ou à égalité | Écarté, et compté dans le résumé |
