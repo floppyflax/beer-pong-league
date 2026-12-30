@@ -1,6 +1,6 @@
 ## 1. Mettre les données à l'abri
 
-- [ ] 1.1 Relancer la base Supabase (geste de Florian) ; fini quand le projet n'est plus en pause
+- [x] 1.1 Relancer la base Supabase (geste de Florian) ; fini quand le projet n'est plus en pause
 - [ ] 1.2 Vérifier que c'est bien la base du site, en comparant son adresse à `VITE_SUPABASE_URL` dans Vercel ; fini quand les deux sont identiques
 - [ ] 1.3 Copier la structure, les données, les comptes et les fichiers hors du dépôt ; fini quand le nombre de lignes de chaque table et le nombre de fichiers sont identiques des deux côtés
 
@@ -8,7 +8,7 @@
 
 - [x] 2.1 Écrire `apps/web/scripts/check-hosting.mjs`, un contrôle par scénario testable sans compte ; fini quand il échoue avec le réglage par défaut de Cloudflare
 - [x] 2.2 Écrire `apps/web/wrangler.jsonc` ; fini quand le script passe sur le site servi en local
-- [ ] 2.3 Lancer ce contrôle dans la CI ; fini quand il est vert sur la PR et que le `package-lock.json` de la racine n'a pas changé
+- [x] 2.3 Lancer ce contrôle dans la CI ; fini quand il est vert sur la PR et que le `package-lock.json` de la racine n'a pas changé
 - [x] 2.4 Mettre à jour `docs/deployment.md`, `docs/supabase.md`, `docs/auth-identity.md` et `README.md` ; fini quand la bascule et le retour en arrière s'y lisent pas à pas
 
 ## 3. Mettre en ligne sur une adresse provisoire
