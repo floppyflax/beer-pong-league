@@ -11,7 +11,7 @@ Ce change déplace le site sans le réécrire, et met les anciennes données à 
 - `vercel.json` : Vercel construit le site avec `npm run build`, sert `apps/web/dist`, et renvoie `index.html` pour toute adresse inconnue. Il n'y a pas de code serveur chez Vercel.
 - `server/` : le serveur de la nouvelle app (Worker et base D1), pas en ligne. Son modèle est différent : des groupes et plusieurs jeux.
 - `supabase/` : les tables, 78 définitions de fonctions SQL et 53 définitions de règles d'accès, réparties dans les migrations, plus deux fonctions de paiement. Le site appelle cette base directement depuis le navigateur.
-- La base est **en pause** chez Supabase, constaté le 2026-12-24. Une base gratuite se met en pause après environ sept jours de faible activité.
+- La base était **en pause** chez Supabase le 2026-12-24. Elle a été relancée le 2026-12-29. Une base gratuite se met en pause après environ sept jours de faible activité.
 
 Un essai jetable, hors du dépôt, a servi le site construit avec l'outil local de Cloudflare. L'accueil, un lien profond, le rechargement et l'ouverture hors ligne fonctionnent dans Chromium. La connexion et les données n'ont pas pu être essayées.
 
@@ -44,14 +44,14 @@ Aucune.
 | Question | Décision | Qui, quand |
 | --- | --- | --- |
 | Le site actuel passe-t-il aussi sur Cloudflare ? | Oui | Florian, 2026-12-24 |
-| Réécrit-on l'ancienne base sur Cloudflare ? | Non : on la copie, et la nouvelle app la remplacera | Florian, 2026-12-24 |
-| Sur quel compte Cloudflare ? | À choisir | Florian |
+| Réécrit-on l'ancienne base sur Cloudflare ? | Non : on la copie, et ses données utiles passent dans la nouvelle app (change `import-first-party`) | Florian, 2026-12-24 et 2026-12-30 |
+| Sur quel compte Cloudflare ? | Son compte personnel | Florian, 2026-12-24 |
 | Quand couper Vercel ? | Deux semaines après la bascule du domaine, sans incident | Proposé par l'agent, à valider |
 
 ## Hors périmètre
 
 - Réécrire la connexion, les droits d'accès, les calculs ELO ou le paiement pour D1. Ce serait refaire un produit que la nouvelle app doit remplacer.
-- Reprendre les anciens matchs dans la nouvelle app. La copie rend ce choix possible plus tard.
+- Reprendre les anciens matchs dans la nouvelle app : c'est le change `import-first-party`.
 - Mettre en ligne le serveur de la nouvelle app.
 - Éteindre ou supprimer le projet Supabase.
 
