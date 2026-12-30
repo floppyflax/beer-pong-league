@@ -29,14 +29,18 @@ Le script lit la copie et l'identifiant d'un événement, puis écrit un fichier
 | Joueur inscrit à l'événement | Joueur sans l'app, sous le nom porté ce soir-là (`pseudo_override`, sinon `pseudo`) |
 | Créateur de l'événement | Admin du groupe, dont la place reste à prendre par le lien |
 | Match confirmé | Partie de beer pong : le score le plus haut donne la place 1 |
-| Match refusé ou en attente | Écarté, et compté dans le résumé |
+| Match refusé, en attente ou à égalité | Écarté, et compté dans le résumé |
 | Auteur du match | Joueur qui l'a saisi, sinon l'admin |
 
 Le score n'est pas repris : aucun match n'a de gobelets restants, et la fiche du beer pong n'affiche que cela. Le classement ne lit que la place.
 
+Les dates s'écrivent comme celles du serveur (`2026-05-23T20:15:00.000Z`) : l'historique les compare comme du texte, et le format de Postgres casserait son ordre.
+
+Le fichier SQL n'est pas contrôlé par le serveur. Le script vérifie donc lui-même qu'un match a deux camps, d'un à trois joueurs chacun, et aucun joueur en double.
+
 ### 3. Deux joueurs du même nom
 
-Un groupe refuse deux noms semblables. Le script ajoute un numéro au second (« Alex 2 ») et le signale dans le résumé. L'admin peut ensuite le renommer.
+Un groupe refuse deux noms semblables. Le script compare avec `nameKey`, comme le serveur, et ajoute un numéro au second (« Alex 2 ») et le signale dans le résumé. L'admin peut ensuite le renommer. Un nom de plus de 40 caractères est coupé, et signalé aussi.
 
 ### 4. Les anciens identifiants sont gardés
 
@@ -45,12 +49,14 @@ Le groupe, les joueurs et les parties gardent leur identifiant. Relancer le scri
 ## Risks / Trade-offs
 
 - [Prendre la place de quelqu'un d'autre] → c'est déjà la règle des groupes : l'admin peut libérer une place.
-- [L'admin n'a pas de place à la reprise] → Florian prend la sienne avant de partager le lien. Vérifier que prendre une place d'admin par le lien donne bien ses droits.
+- [Quelqu'un prend la place de l'admin] → l'app ne permet pas de la récupérer, car seul l'admin libère une place. Florian prend donc la sienne **avant** de partager le lien.
+- [Corriger une partie reprise] → l'app demandera les gobelets restants, que l'ancienne base n'a pas.
 
 ## Migration Plan
 
 1. Le serveur est en ligne, avec une base D1 dans l'Union européenne.
 2. Florian lance le script sur son ordinateur et lit le résumé.
 3. Avec son accord, le fichier part vers D1, et on compare le nombre de joueurs et de parties.
+4. Florian prend la place de l'admin, puis partage le lien.
 
 **Retour en arrière** : tant que personne n'a rejoint le groupe, effacer ses lignes, avec l'accord de Florian.

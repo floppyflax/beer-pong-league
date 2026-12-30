@@ -13,6 +13,11 @@ Le script SHALL transformer un événement de l'ancienne base en un groupe, avec
 - **THEN** il n'est pas repris
 - **AND** le résumé le compte parmi les matchs écartés
 
+#### Scenario: Match à égalité
+- **WHEN** un match confirmé a le même score des deux côtés
+- **THEN** il n'est pas repris
+- **AND** le résumé le compte parmi les matchs écartés
+
 ### Requirement: Garder des noms différents
 Le script SHALL donner un nom différent à chaque joueur du groupe, avec la règle de comparaison des groupes, et SHALL signaler chaque nom changé.
 
@@ -36,7 +41,7 @@ La reprise SHALL donner le même groupe quand elle est lancée plusieurs fois.
 - **THEN** le nombre de joueurs et de parties ne change pas à la seconde fois
 
 ### Requirement: Refuser une copie incomplète
-Le script SHALL s'arrêter sans rien écrire quand le nombre de lignes d'une table ne correspond pas à celui annoncé, ou quand un match cite un joueur absent.
+Le script SHALL s'arrêter sans rien écrire quand le nombre de lignes d'une table ne correspond pas à celui annoncé, ou quand un match a des équipes impossibles au beer pong, un joueur en double ou un joueur absent.
 
 #### Scenario: Fichier coupé
 - **WHEN** la copie annonce 83 matchs et en contient 80

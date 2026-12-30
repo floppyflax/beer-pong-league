@@ -16,6 +16,8 @@
 - [ ] 3.1 Lancer le script sur la vraie copie et lire le résumé (Florian) ; fini quand il annonce 44 joueurs et que les matchs repris et écartés font 51
 - [ ] 3.2 Envoyer le fichier vers D1 (accord de Florian) ; fini quand les nombres sont les mêmes des deux côtés
 
+- [ ] 3.3 Prendre la place de l'admin avant de partager le lien (Florian) ; fini quand l'app le montre admin du groupe
+
 ## 4. Un humain vérifie
 
-- [ ] 4.1 Ouvrir le groupe dans l'app, prendre sa place, puis reconnaître la soirée dans l'historique
+- [ ] 4.1 Ouvrir le groupe dans l'app et reconnaître la soirée dans l'historique
