@@ -37,6 +37,7 @@ Les tests envoient de vraies demandes au serveur, sur une vraie base locale. Cha
 | `src/games.ts` | Parties, historique, classement, saisons |
 | `src/body.ts` | La forme des demandes acceptées |
 | `src/refusal.ts` | La liste des raisons de refus |
+| `legacy/` | La reprise des anciens matchs, une seule fois |
 
 Le calcul du classement et des saisons n'est pas ici : il vient de `packages/shared/src/games/`, comme dans l'app. Ses règles sont dans [`docs/architecture.md`](../docs/architecture.md#saisons-dun-groupe-nouvelle-app).
 
@@ -66,6 +67,19 @@ Un refus répond `{ "reason": "name-taken" }`. L'app traduit la raison ; elle ne
 - **Toute adresse d'un groupe** se déclare dans `group` ou `games`, derrière `requireMember`. Chaque requête SQL filtre aussi sur `group_id`. `test/access.test.ts` appelle chaque adresse avec une personne extérieure et échoue s'il en manque une.
 - **Une règle d'unicité** se met dans la base, pas seulement dans le code.
 - **Une partie retirée** garde sa ligne, avec une date de retrait.
+
+## Reprendre les anciens matchs
+
+`legacy/` transforme la copie de l'ancienne base en groupes. Il sert une fois, puis s'efface. Le plan est dans `openspec/changes/import-first-party/`.
+
+```bash
+node legacy/import.mjs ~/copie.csv event <identifiant> ~/soiree.sql
+npx wrangler d1 execute DB --local --file ~/soiree.sql
+```
+
+Il n'envoie rien : il écrit un fichier SQL et affiche un résumé, avec le lien privé du groupe. La copie et ce fichier contiennent de vrais noms : ils restent hors du dépôt. Envoyer le fichier deux fois ne crée pas de doublon.
+
+**L'admin prend sa place avant de partager le lien.** Si une autre personne la prend, l'app ne permet pas de la récupérer.
 
 ## Changer la base
 
