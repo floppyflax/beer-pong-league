@@ -17,7 +17,7 @@ Voir `proposal.md` pour le pourquoi. La copie est un fichier CSV à trois colonn
 
 ### 1. Un script qui écrit du SQL, sans rien envoyer
 
-Le script lit la copie et l'identifiant d'un événement, puis écrit un fichier SQL et un résumé : joueurs, matchs, matchs écartés et leur raison. Florian lit le résumé avant l'envoi vers D1.
+Le script lit la copie et l'identifiant d'un événement ou d'une ligue, puis écrit un fichier SQL et un résumé : joueurs, matchs, matchs écartés et leur raison. Florian lit le résumé avant l'envoi vers D1.
 
 - Autre option : appeler les adresses du serveur. Il faudrait se faire passer pour chaque auteur, et le beer pong y exige un nombre de gobelets que l'ancienne base n'a pas.
 
@@ -25,9 +25,9 @@ Le script lit la copie et l'identifiant d'un événement, puis écrit un fichier
 
 | Ancienne base | Nouvelle app |
 | --- | --- |
-| Événement | Groupe, créé à la date de sa première partie, avec un nouveau lien privé |
-| Joueur inscrit à l'événement | Joueur sans l'app, sous le nom porté ce soir-là (`pseudo_override`, sinon `pseudo`) |
-| Créateur de l'événement | Admin du groupe, dont la place reste à prendre par le lien |
+| Événement, ou ligue | Groupe, créé à la date de sa première partie, avec un nouveau lien privé |
+| Joueur inscrit | Joueur sans l'app, sous le nom porté dans cet événement ou cette ligue (`pseudo_override`, sinon `pseudo`) |
+| Créateur de l'événement ou de la ligue | Admin du groupe, dont la place reste à prendre par le lien |
 | Match confirmé | Partie de beer pong : le score le plus haut donne la place 1 |
 | Match refusé, en attente ou à égalité | Écarté, et compté dans le résumé |
 | Auteur du match | Joueur qui l'a saisi, sinon l'admin |
@@ -42,9 +42,9 @@ Le fichier SQL n'est pas contrôlé par le serveur. Le script vérifie donc lui-
 
 Un groupe refuse deux noms semblables. Le script compare avec `nameKey`, comme le serveur, et ajoute un numéro au second (« Alex 2 ») et le signale dans le résumé. L'admin peut ensuite le renommer. Un nom de plus de 40 caractères est coupé, et signalé aussi.
 
-### 4. Les anciens identifiants sont gardés
+### 4. Des identifiants repris de l'ancienne base
 
-Le groupe, les joueurs et les parties gardent leur identifiant. Relancer le script produit les mêmes lignes, et l'envoi ignore celles qui existent déjà.
+Le groupe et les parties gardent leur identifiant. Un joueur prend celui de son inscription, et non le sien : la même personne peut être dans les deux groupes, et la nouvelle app veut un joueur distinct dans chacun. Relancer le script produit les mêmes lignes, et l'envoi ignore celles qui existent déjà.
 
 ## Risks / Trade-offs
 
@@ -57,6 +57,6 @@ Le groupe, les joueurs et les parties gardent leur identifiant. Relancer le scri
 1. Le serveur est en ligne, avec une base D1 dans l'Union européenne.
 2. Florian lance le script sur son ordinateur et lit le résumé.
 3. Avec son accord, le fichier part vers D1, et on compare le nombre de joueurs et de parties.
-4. Florian prend la place de l'admin, puis partage le lien.
+4. Florian prend la place de l'admin de chaque groupe, puis partage les liens.
 
 **Retour en arrière** : tant que personne n'a rejoint le groupe, effacer ses lignes, avec l'accord de Florian.

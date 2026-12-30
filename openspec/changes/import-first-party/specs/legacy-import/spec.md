@@ -1,12 +1,20 @@
 ## ADDED Requirements
 
-### Requirement: Reprendre un événement en groupe
-Le script SHALL transformer un événement de l'ancienne base en un groupe, avec ses joueurs inscrits et ses matchs confirmés. Il SHALL garder la date de chaque match.
+### Requirement: Reprendre un événement ou une ligue en groupe
+Le script SHALL transformer un événement ou une ligue de l'ancienne base en un groupe, avec ses joueurs inscrits et ses matchs confirmés. Il SHALL garder la date de chaque match.
 
 #### Scenario: Une soirée de quatre joueurs
 - **WHEN** l'événement a quatre joueurs et deux matchs confirmés
 - **THEN** le groupe a quatre joueurs sans l'app et deux parties de beer pong
 - **AND** l'équipe au score le plus haut est à la place 1 de chaque partie
+
+#### Scenario: Une ligue
+- **WHEN** on reprend une ligue dont certains matchs ont été joués pendant un événement
+- **THEN** le groupe a tous les matchs rattachés à cette ligue, et aucun autre
+
+#### Scenario: Une personne dans les deux groupes
+- **WHEN** une personne est inscrite à la soirée et à la ligue reprises
+- **THEN** elle est un joueur distinct dans chaque groupe
 
 #### Scenario: Match refusé
 - **WHEN** un match de l'événement a été refusé
